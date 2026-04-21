@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800;900&family=DM+Mono:wght@300;400;500&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --factory-bg: #f0ede8;
+  --factory-fg: #0a0a0a;
+  --chaos-bg: #050508;
+  --chaos-fg: #f0ede8;
+  --chaos-accent: #ff2d55;
+  --chaos-green: #00ff88;
+  --chaos-blue: #4d9fff;
+  --chaos-purple: #b44dff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Mono', monospace; overflow-x: hidden; cursor: none; }
+
+.cursor-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
+  mix-blend-mode: difference; background: white;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-ring {
+  width: 36px; height: 36px; border: 1.5px solid rgba(255,255,255,0.6);
+  border-radius: 50%; position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: all 0.1s ease; mix-blend-mode: difference;
+}
+.cursor-ring.hovering { width: 54px; height: 54px; border-color: var(--chaos-accent); }
+
+@keyframes glitch-1 {
+  0%,100% { clip-path: inset(0 0 95% 0); transform: translate(-4px,0); }
+  20% { clip-path: inset(30% 0 50% 0); transform: translate(4px,0); }
+  40% { clip-path: inset(60% 0 20% 0); transform: translate(-2px,0); }
+  60% { clip-path: inset(80% 0 5% 0); transform: translate(2px,0); }
+  80% { clip-path: inset(10% 0 75% 0); transform: translate(-4px,0); }
+}
+@keyframes glitch-2 {
+  0%,100% { clip-path: inset(50% 0 30% 0); transform: translate(4px,0); color: var(--chaos-accent); }
+  25% { clip-path: inset(10% 0 80% 0); transform: translate(-4px,0); }
+  50% { clip-path: inset(70% 0 10% 0); transform: translate(3px,0); color: var(--chaos-green); }
+  75% { clip-path: inset(20% 0 60% 0); transform: translate(-3px,0); }
+}
+@keyframes scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100vh); } }
+@keyframes noise {
+  0%,100% { background-position: 0 0; } 10% { background-position: -5% -10%; }
+  20% { background-position: -15% 5%; } 30% { background-position: 7% -25%; }
+  40% { background-position: 20% 25%; } 50% { background-position: -25% 10%; }
+  60% { background-position: 15% 5%; } 70% { background-position: 0% 15%; }
+  80% { background-position: 25% 35%; } 90% { background-position: -10% 10%; }
+}
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes float { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes data-pulse {
+  0% { transform: translateX(-100%); opacity: 0; }
+  10% { opacity: 1; } 90% { opacity: 1; }
+  100% { transform: translateX(400%); opacity: 0; }
+}
+@keyframes flicker {
+  0%,100% { opacity: 1; } 92% { opacity: 1; }
+  93% { opacity: 0.3; } 94% { opacity: 1; }
+  96% { opacity: 0.5; } 97% { opacity: 1; }
+}
+
+.glitch-text { position: relative; }
+.glitch-text::before, .glitch-text::after {
+  content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+}
+.glitch-text::before { animation: glitch-1 3s infinite; color: var(--chaos-accent); opacity: 0.8; }
+.glitch-text::after { animation: glitch-2 3s infinite; color: var(--chaos-blue); opacity: 0.7; }
+
+.scanline-overlay { position: relative; }
+.scanline-overlay::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 10;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px);
+}
+
+.terminal-cursor::after { content: '▋'; animation: blink 1s step-end infinite; color: var(--chaos-green); }
+
+.ticker-wrap { overflow: hidden; white-space: nowrap; }
+.ticker-inner { display: inline-flex; animation: marquee 25s linear infinite; }
+
+.data-particle { animation: data-pulse 2.5s ease-in-out infinite; }
+.flicker { animation: flicker 4s infinite; }
